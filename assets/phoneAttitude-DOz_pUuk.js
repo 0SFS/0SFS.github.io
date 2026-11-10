@@ -1,0 +1,1 @@
+import{n as e,r as t}from"./attitudeRenderer-DzMnv_QM.js";var n={halfShare:e,mount(e){let n=t(e,{preference:`canvas2d`});return{draw:(e,t)=>n.draw(e,t,e.view??null),destroy:()=>n.destroy()}}};export{n as phoneAttitudeRenderer};

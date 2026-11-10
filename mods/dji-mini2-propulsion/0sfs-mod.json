@@ -47,7 +47,7 @@
       "parameters": {
         "referenceThrustN": 0.6106725000000001,
         "tonalGain": 0.22,
-        "broadbandGain": 0.14,
+        "broadbandGain": 0.11,
         "mechanicalGain": 0.035,
         "outputGain": 0.8
       }
