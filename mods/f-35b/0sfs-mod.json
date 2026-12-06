@@ -705,6 +705,10 @@
           "enabledProperty": "fcs/fbw-enabled",
           "automaticMode": "fly-by-wire"
         },
+        "externalPitch": {
+          "modeProperty": "fcs/pitch-law-mode",
+          "commandProperty": "fcs/pitch-external-cmd-norm"
+        },
         "fullStickRollRate": {
           "property": "fcs/full-stick-roll-rate-deg_sec",
           "sourceDegPerSec": 636.6197723675814

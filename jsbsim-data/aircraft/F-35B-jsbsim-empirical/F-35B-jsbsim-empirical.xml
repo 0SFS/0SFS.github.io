@@ -414,6 +414,11 @@
         <property value="0">fcs/stovl-pos-norm</property>
         <property value="0">fcs/stovl-augmentation-inhibit</property>
         <property value="0">fcs/control-law-mode</property>
+        <!-- 0SFS conventional pitch law adapter: 0 = Legacy native FBW pitch law,
+             1 = external bounded actuator command (fcs/pitch-external-cmd-norm) in
+             conventional airborne FBW only. Manual and STOVL paths stay native. -->
+        <property value="0">fcs/pitch-law-mode</property>
+        <property value="0">fcs/pitch-external-cmd-norm</property>
         <property value="0">fcs/brake-cmd-norm</property>
         <property value="1">fcs/fbw-enabled</property>
         <property value="636.6197723675814">fcs/full-stick-roll-rate-deg_sec</property>
@@ -786,7 +791,10 @@
               -->
             <switch name="elevator trigger">
                 <default value="1"/>
-                <test value="-1">fcs/fbw-enabled eq 0</test>
+                <test logic="OR" value="-1">
+                    fcs/fbw-enabled eq 0
+                    fcs/pitch-law-mode eq 1
+                </test>
                 <test value="0">
                     velocities/vc-kts lt 5.0
                 </test>
@@ -820,9 +828,20 @@
               <input>fcs/elevator-cmd-norm</input><input>fcs/pitch-trim-cmd-norm</input>
               <clipto><min>-1</min><max>1</max></clipto>
             </summer>
+            <pure_gain name="pitch external command clamped">
+              <input>fcs/pitch-external-cmd-norm</input>
+              <gain>1</gain>
+              <clipto><min>-1</min><max>1</max></clipto>
+            </pure_gain>
             <switch name="pitch actuator command">
               <default value="fcs/g-load-command"/>
               <test value="fcs/pitch-manual-command">fcs/fbw-enabled eq 0</test>
+              <test logic="AND" value="fcs/pitch-external-command-clamped">
+                fcs/pitch-law-mode eq 1
+                fcs/fbw-enabled gt 0.5
+                fcs/stovl-pos-norm le 0
+                fcs/stovl-cmd-norm le 0
+              </test>
             </switch>
             <aerosurface_scale name="elevator command rad">
               <input>fcs/pitch-actuator-command</input>
