@@ -45,8 +45,8 @@ A minute or so after a deploy, the site serves it. A deploy runs these steps, in
    deployment uses the local landing page files, including new files in `public/`.
 2. When it publishes the flight, it records the commit of each checkout fly is built from in
    `fly/deployed-from.json`, and commits and pushes it in fly when one moved, so new code in FOSS
-   Earth or another linked checkout is a new version of the flight (FOSS Earth About's record; see
-   [CONTRIBUTING](https://github.com/foss-earth/.github/blob/main/CONTRIBUTING.md#versions)). It stops
+   Earth or another linked checkout is a new version of the flight (FOSS Earth About's record over
+   [g-AI-org/versioning](https://github.com/g-AI-org/versioning)). It stops
    if fly's branch lacks commits its remote has. Then, unless `gh-pages` has that flight, `npm run build`
    in fly typechecks and builds the flight into `fly/dist/`, for the site's root. `0SFS.github.io` is
    an *organization site*, served from `https://0sfs.github.io/` rather than from a `/repo-name/`
